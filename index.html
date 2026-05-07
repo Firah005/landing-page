@@ -493,18 +493,31 @@
         }
       });
       // Menghubungkan Kontak (Gmail, WhatsApp, Instagram)
-      document.querySelectorAll('.contact-item').forEach(item => {
+      document.querySelectorAll('.contact-item').forEach((item) => {
         item.style.cursor = 'pointer';
-        item.addEventListener('click', function() {
+        item.addEventListener('click', function () {
           const text = this.innerText.trim();
-          
+
           if (text.includes('maqfirah@gmail.com')) {
             window.location.href = 'mailto:maqfirah@gmail.com';
-          } 
-          else if (text.includes('085164892041')) {
+          } else if (text.includes('085164892041')) {
             window.open('https://wa.me/6285164892041', '_blank');
-          } 
-          else if (text.includes('@nrl_')) {
+          } else if (text.includes('@nrl_')) {
+            window.open('https://instagram.com/nrl_', '_blank');
+          }
+        });
+      });
+      // Menghubungkan Kontak (Gmail, WhatsApp, Instagram)
+      document.querySelectorAll('.contact-item').forEach((item) => {
+        item.style.cursor = 'pointer';
+        item.addEventListener('click', function () {
+          const text = this.innerText.trim();
+
+          if (text.includes('maqfirah@gmail.com')) {
+            window.location.href = 'mailto:maqfirah@gmail.com';
+          } else if (text.includes('085164892041')) {
+            window.open('https://wa.me/6285164892041', '_blank');
+          } else if (text.includes('@nrl_')) {
             window.open('https://instagram.com/nrl_', '_blank');
           }
         });
