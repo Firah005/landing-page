@@ -25,34 +25,50 @@
       }
 
       body {
-        background: #081120;
+        background: #060b13; /* Warna dasar lebih pekat */
         color: white;
         overflow-x: hidden;
+        position: relative;
       }
 
-      /* Background Glow */
+      /* Animasi Background Glow yang Bergerak */
       body::before {
         content: '';
         position: fixed;
-        width: 500px;
-        height: 500px;
-        background: rgba(0, 183, 255, 0.2);
-        filter: blur(150px);
-        top: -100px;
-        left: -100px;
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(circle, rgba(0, 195, 255, 0.15) 0%, rgba(0, 195, 255, 0) 70%);
+        top: -200px;
+        left: -200px;
         z-index: -1;
+        animation: pulseGlow 10s infinite alternate;
       }
 
       body::after {
         content: '';
         position: fixed;
-        width: 500px;
-        height: 500px;
-        background: rgba(255, 0, 140, 0.2);
-        filter: blur(150px);
-        bottom: -100px;
-        right: -100px;
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(circle, rgba(255, 0, 170, 0.1) 0%, rgba(255, 0, 170, 0) 70%);
+        bottom: -200px;
+        right: -200px;
         z-index: -1;
+        animation: pulseGlow 15s infinite alternate-reverse;
+      }
+
+      @keyframes pulseGlow {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(100px, 50px) scale(1.2); }
+      }
+
+      /* Efek Grid Halus (Opsional, untuk kesan Teknologi) */
+      section {
+        position: relative;
+        padding: 100px 0;
+        background-image: 
+          linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        background-size: 50px 50px;
       }
 
       /* Navbar */
